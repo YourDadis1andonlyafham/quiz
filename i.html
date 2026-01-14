@@ -162,7 +162,41 @@
 
         }
 
-        loadquiz();
+        function deselectAnswers() {
+    answers.forEach(ans => ans.checked = false);
+}
+
+function getSelected() {
+    let selected;
+    answers.forEach(ans => {
+        if (ans.checked) {
+            selected = ans.id;
+        }
+    });
+    return selected;
+}
+
+btn.addEventListener("click", () => {
+    const answer = getSelected();
+
+    if (answer) {
+        if (answer === quizdata[currentQuiz].correct) {
+            score++;
+        }
+
+        currentQuiz++;
+
+        if (currentQuiz < quizdata.length) {
+            loadQuiz();
+        } else {
+            web_quiz.innerHTML =
+                `<h2>You scored ${score}/${quizdata.length}</h2>
+                 <button onclick="location.reload()">Reload</button>`;
+        }
+    }
+});
+
+
 
     </script>
 </body>
